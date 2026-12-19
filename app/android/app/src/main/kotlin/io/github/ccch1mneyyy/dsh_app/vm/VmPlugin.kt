@@ -5,8 +5,7 @@ import android.content.Intent
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import io.github.ccch1mneyyy.vmengine.VmActivity
-import io.github.ccch1mneyyy.vmengine.VmService
+import com.hexadecinull.vineos.MainActivity
 
 /** M1 stub for MethodChannel dsh/android_vm. */
 class VmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
@@ -17,7 +16,6 @@ class VmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         context = binding.applicationContext
         channel = MethodChannel(binding.binaryMessenger, "dsh/android_vm")
         channel.setMethodCallHandler(this)
-        VmService.start(context)
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
@@ -36,7 +34,7 @@ class VmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             )
             "openScreen" -> {
                 try {
-                    val intent = Intent(context, VmActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(intent)
                     result.success(true)
                 } catch (e: Throwable) {
