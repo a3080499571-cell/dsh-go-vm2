@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 90
     env:
       DSH_MAVEN_MIRRORS: "0"
+      DSH_SIDE_BUILD: "1"
       FLUTTER_VERSION: 3.47.7
       GRADLE_VERSION: 9.3.1
     steps:
