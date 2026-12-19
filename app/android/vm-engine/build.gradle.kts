@@ -13,6 +13,9 @@ android {
 
     defaultConfig {
         minSdk = 26
+        buildConfigField("String", "APPLICATION_ID", "\"io.github.ccch1mneyyy.dsh_app\"")
+        buildConfigField("String", "VERSION_NAME", "\"2.2.3-vm\"")
+        buildConfigField("int", "VERSION_CODE", "1")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
