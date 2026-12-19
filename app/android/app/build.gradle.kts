@@ -6,6 +6,8 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.dagger.hilt.android")
+    id("com.google.devtools.ksp")
 }
 
 val keyProps = Properties().apply {
@@ -272,6 +274,8 @@ dependencies {
     // next round before the seam, so a video wallpaper loops without a pause; MediaPlayer's didn't.
     implementation("androidx.media3:media3-exoplayer:1.8.0")
     implementation(project(":vm-engine")) // DSHVM
+    implementation("com.google.dagger:hilt-android:2.60.1") // DSHVM
+    ksp("com.google.dagger:hilt-compiler:2.60.1") // DSHVM
 }
 
 if (variantSuffix.isNotEmpty()) {
