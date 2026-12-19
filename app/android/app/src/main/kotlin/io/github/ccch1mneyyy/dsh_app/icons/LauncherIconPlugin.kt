@@ -261,8 +261,8 @@ class LauncherIconPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             tasks(context)?.let(LauncherIcons::originalInUse) ?: true
 
         private fun tasks(context: Context): List<LauncherIcons.Task>? = try {
-            context.getSystemService(ActivityManager::class.java)?.appTasks?.map { task ->
-                val info = task.taskInfo
+            context.getSystemService(ActivityManager::class.java)?.appTasks?.mapNotNull { task ->
+                val info = task.taskInfo ?: return@mapNotNull null
                 @Suppress("DEPRECATION") // RecentTaskInfo.taskId was added only in API 29; minSdk is 26.
                 val id = info.id
                 LauncherIcons.Task(

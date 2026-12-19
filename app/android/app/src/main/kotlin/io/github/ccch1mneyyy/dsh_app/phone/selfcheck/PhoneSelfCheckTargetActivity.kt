@@ -275,7 +275,7 @@ internal object PhoneSelfCheckTarget {
                 ?: app.getSystemService(ActivityManager::class.java).appTasks
             for (task in candidates) {
                 val readStamp = ticket.state.taskReadStamp()
-                val info = task.taskInfo
+                val info = task.taskInfo ?: continue
                 if (info.baseIntent.component?.packageName != app.packageName) continue
                 // TaskInfo.displayId is hidden on the Android versions supported by this probe.
                 // Preserve the actual display fact; an unreadable field must not acknowledge cleanup.
