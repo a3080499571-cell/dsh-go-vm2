@@ -9,10 +9,13 @@ plugins {
 
 android {
     namespace = "com.hexadecinull.vineos"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
+        buildConfigField("String", "APPLICATION_ID", "\"io.github.ccch1mneyyy.dsh_app\"")
+        buildConfigField("String", "VERSION_NAME", "\"2.2.3-vm\"")
+        buildConfigField("int", "VERSION_CODE", "1")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -69,4 +72,21 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
+}
+
+// DSHVM: tawcroot + binderd (rootless engine runtime), staged into the module's jniLibs.
+val vmNdkDirectory = androidComponents.sdkComponents.ndkDirectory
+for ((abi, scriptAbi) in listOf("arm64-v8a" to "aarch64", "x86_64" to "x86_64")) {
+    val buildTawcroot = tasks.register<Exec>("buildTawcroot${scriptAbi.replaceFirstChar { it.uppercase() }}") {
+        workingDir = projectDir
+        doFirst { environment("ANDROID_NDK_HOME", vmNdkDirectory.get().asFile.path) }
+        commandLine("bash", "tawcroot/build.sh", "--abi=$scriptAbi")
+        inputs.file(project.file("tawcroot/build.sh"))
+        inputs.dir(project.file("tawcroot/src"))
+        inputs.dir(project.file("tawcroot/include"))
+        inputs.dir(project.file("tawcroot/binderd"))
+        outputs.file(project.file("src/main/jniLibs/$abi/libtawcroot.so"))
+        outputs.file(project.file("src/main/jniLibs/$abi/libbinderd.so"))
+    }
+    tasks.named("preBuild") { dependsOn(buildTawcroot) }
 }
