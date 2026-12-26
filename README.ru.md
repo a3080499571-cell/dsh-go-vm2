@@ -177,4 +177,8 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 - **Производные проекты:** форки для обучения и личного использования приветствуются. Перед выпуском производного продукта свяжитесь с [ccch1mneyyy](https://github.com/ccch1mneyyy) через [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) или [сообщество](#community) и укажите исходный репозиторий.
 - **Благодарности:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI) и [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
+## Движок виртуальной машины (эта ветка)
+
+Эта ветка `vm` содержит экспериментальную интеграцию rootless-контейнерного движка [Wayondroid](https://github.com/yoro1836/wayondroid) в DSH Go в виде модуля Gradle `app/android/vm-engine`; Flutter обращается к нему через канал `dsh/android_vm`. Движок загружает образы Waydroid LineageOS внутри обычного Android-приложения без root. Это нижестоящая интеграция, а не релиз Wayondroid. Импортированную ревизию, локальные адаптации и лицензии см. в [app/android/vm-engine/README.md](app/android/vm-engine/README.md). Движок сохраняет собственное имя пакета (`com.hexadecinull.vineos`) и не является частью DSH Go или DeepSeek.
+
 <p align="center"><sub>DSH Go — неофициальный клиент сообщества, не связанный с DeepSeek и не одобренный им.</sub></p>

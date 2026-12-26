@@ -177,4 +177,8 @@ AI 응답과 도구 호출은 틀리거나 신뢰할 수 없는 페이지·파�
 - **파생 프로젝트:** 학습이나 개인 호스팅용 포크는 환영합니다. 파생 제품을 배포하기 전에 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues)나 [커뮤니티](#community)를 통해 [ccch1mneyyy](https://github.com/ccch1mneyyy)에게 알려 주시고 원본 저장소를 표시해 주세요.
 - **감사:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI), [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
+## 가상 머신 엔진(이 브랜치)
+
+이 `vm` 브랜치는 [Wayondroid](https://github.com/yoro1836/wayondroid)의 루트 없는 컨테이너 엔진을 `app/android/vm-engine` Gradle 모듈로 DSH Go에 통합하고, `dsh/android_vm` 채널로 Flutter에 노출합니다. 엔진은 일반 Android 앱 안에서 Waydroid LineageOS 이미지를 root 없이 부팅합니다. 이는 하위 통합이며 Wayondroid의 업스트림 릴리스가 아닙니다. 가져온 업스트림 리비전, 로컬 수정, 관련 라이선스는 [app/android/vm-engine/README.md](app/android/vm-engine/README.md)를 참고하세요. 엔진은 자체 패키지 이름(`com.hexadecinull.vineos`)을 유지하며 DSH Go나 DeepSeek의 일부가 아닙니다.
+
 <p align="center"><sub>DSH Go는 비공식 커뮤니티 클라이언트이며 DeepSeek과 제휴하거나 승인받은 프로젝트가 아닙니다.</sub></p>

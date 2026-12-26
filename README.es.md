@@ -177,4 +177,8 @@ Por ahora no se aceptan Pull Requests externos; puedes reportar errores o propon
 - **Derivados:** puedes hacer fork para aprender o alojarlo por tu cuenta. Antes de publicar un producto derivado, avisa a [ccch1mneyyy](https://github.com/ccch1mneyyy) por [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) o la [comunidad](#community) y enlaza al repositorio original.
 - **Créditos:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI) y [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
+## Motor de máquina virtual (esta rama)
+
+Esta rama `vm` integra el motor de contenedores sin root de [Wayondroid](https://github.com/yoro1836/wayondroid) en DSH Go como el módulo Gradle `app/android/vm-engine`, expuesto a Flutter por el canal `dsh/android_vm`. El motor arranca imágenes de Waydroid LineageOS dentro de una app Android normal sin root. Es una integración aguas abajo, no un lanzamiento de Wayondroid. Consulta [app/android/vm-engine/README.md](app/android/vm-engine/README.md) para la revisión importada, las adaptaciones locales y las licencias. El motor conserva su propio nombre de paquete (`com.hexadecinull.vineos`); no forma parte de DSH Go ni de DeepSeek.
+
 <p align="center"><sub>DSH Go es un cliente comunitario no oficial y no está afiliado ni respaldado por DeepSeek.</sub></p>

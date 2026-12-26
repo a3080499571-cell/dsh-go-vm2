@@ -177,4 +177,8 @@ AI 回答和工具执行可能会出错，也可能被外部网页或文件里�
 - **衍生发布**：欢迎 fork 学习或自用；若要发布衍生产品，请提前通过 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) 或[社区](#community)联系原作者 [ccch1mneyyy](https://github.com/ccch1mneyyy) 并标注本仓库。
 - **致谢**：[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
+## 虚拟机引擎（本分支）
+
+本 `vm` 分支把 [Wayondroid](https://github.com/yoro1836/wayondroid) 的无 root 容器引擎以 `app/android/vm-engine` Gradle 模块的形式集成进 DSH Go，并通过 `dsh/android_vm` 通道暴露给 Flutter。该引擎在普通 Android 应用内启动 Waydroid LineageOS 镜像，不需要 root；这里是下游集成，不是 Wayondroid 的上游发布。导入的上游版本、本地改动和涉及许可见 [app/android/vm-engine/README.md](app/android/vm-engine/README.md)。导入的引擎保留自己的包名（`com.hexadecinull.vineos`），不属于 DSH Go 或 DeepSeek。
+
 <p align="center"><sub>DSH Go 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。</sub></p>

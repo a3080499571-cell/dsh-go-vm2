@@ -177,4 +177,8 @@ AI の応答やツール実行は誤ることがあり、外部ページやフ�
 - **派生版の配布：** 学習やセルフホスト目的のフォークは歓迎です。派生プロダクトを公開する際は事前に [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) または[コミュニティ](#community)から [ccch1mneyyy](https://github.com/ccch1mneyyy) へ連絡し、本リポジトリを明記してください。
 - **謝辞：** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
+## 仮想マシンエンジン（このブランチ）
+
+この `vm` ブランチは [Wayondroid](https://github.com/yoro1836/wayondroid) の root 不要コンテナエンジンを `app/android/vm-engine` Gradle モジュールとして DSH Go に統合し、`dsh/android_vm` チャネルで Flutter に公開します。エンジンは通常の Android アプリ内で Waydroid の LineageOS イメージを起動し、root を必要としません。これは下流での統合であり、Wayondroid の上流リリースではありません。取り込んだ上流リビジョン、ローカル改変、関連ライセンスは [app/android/vm-engine/README.md](app/android/vm-engine/README.md) を参照してください。エンジンは独自のパッケージ名（`com.hexadecinull.vineos`）を保持しており、DSH Go や DeepSeek の一部ではありません。
+
 <p align="center"><sub>DSH Go は非公式のコミュニティ製クライアントであり、DeepSeek と提携・承認関係にはありません。</sub></p>

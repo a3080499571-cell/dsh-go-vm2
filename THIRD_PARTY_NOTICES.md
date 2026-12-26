@@ -232,6 +232,22 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 
 酒馆引擎里另有几处移植，许可写在各自的文件头或同目录的许可文件里：Fuse.js 7.1.0（Apache-2.0，`packages/dsh_tavern/lib/src/slash/FUSE-LICENSE.txt`）、json-logic-js（MIT，`packages/dsh_tavern/lib/src/state/JSONLOGIC-LICENSE.txt`）、Unicode 16.0.0 数据（Unicode 许可，`packages/dsh_tavern/lib/src/slash/UNICODE-NAME-LICENSE.txt`）、seedrandom 3.0.5（MIT，David Bau，许可原文在 `packages/dsh_tavern/lib/src/macros/macro_engine.dart`）、Handlebars 4.7.9 与 Moment 2.30.1 的有限行为（各自文件头注明）。
 
+### Wayondroid（GPL-3.0，已导入并改写）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | Wayondroid，https://github.com/yoro1836/wayondroid （上游作者 LEE JAE YONG / yoro1836） |
+| 导入版本 | 提交 `99f64b19a62500f03ee3b82175fe06ebcf54299c`（2026-10-25，main） |
+| 版权 | Wayondroid 项目及其贡献者；仓库 `LICENSE` 为 GNU GPL-3.0 正文，未单列版权行 |
+| 许可 | GPL-3.0（与 DSH Go 的 AGPL-3.0 兼容，整体仍按 AGPL-3.0 分发） |
+| 用途 | 在普通 Android 应用内以无 root 的用户态容器运行时启动 Waydroid LineageOS 20（Android 13）镜像（本仓库作为 `vm` 分支的 `app/android/vm-engine` 模块集成） |
+| 导入范围 | `app/android/vm-engine/` 下 268 个来自上游的文件与上游提交 `99f64b19` 逐字节一致（`src/main/` → 上游 `app/src/main/`，`tawcroot/`、`rom/`、`scripts/`、`deps/` 同名对应），其中 263 个未改、5 个本地改动见下一行；对应关系与完整文件清单见 `app/android/vm-engine/README.md` |
+| 本地改动 | `app/android/vm-engine/src/main/AndroidManifest.xml`（移除 `android:name=".VineApplication"` 等与合并清单相关的条目）、`src/main/cpp/CMakeLists.txt`（include 相对路径按模块布局调整）、`src/main/java/com/hexadecinull/vineos/VineApplication.kt`（改为只保留通知渠道常量的常量类，Application 入口迁至 `DshVmApplication`）、`src/main/java/com/hexadecinull/vineos/data/repository/VineDatabase.kt`（`exportSchema` 改为 `false`）、`tawcroot/build.sh`（`JNILIBS_DIR` 改为模块内 `src/main/jniLibs`） |
+| 本仓库新增（非上游） | `app/android/vm-engine/build.gradle.kts`（把上游 app 模块改写为 Android library，接入 Hilt/KSP/Room 与 tawcroot/binderd 构建任务）、`app/android/vm-engine/README.md`、`LICENSE`、`THIRD_PARTY_NOTICES.md`、`tawcroot/LICENSE.MIT`；DSH Go 侧胶水代码 `app/android/app/` 下的 `DshVmApplication.kt`、`vm/VmPlugin.kt` |
+| 未导入的上游文件 | `src/main/cpp/tests/`（23 个测试源与 stub）、`tawcroot/` 下的 `tests/`、`perf/`、`README.md`、`Makefile`、`build-fixtures.sh`、`LICENSE.MIT`（许可原文已补回 `tawcroot/LICENSE.MIT`）、上游 `gradle/` 与 `gradlew`、`gpu/` 预编译产物、`docs/` 与 CI 配置 |
+
+上游 `tawcroot/` 内附 MIT 许可的 `tawcroot/LICENSE.MIT`（版权 Copyright (c) 2026 Sophie Winter）；本轮导入带入了 `tawcroot/` 的源码与构建脚本，未带入该许可文件及其 README/Makefile/tests；本次已在 `app/android/vm-engine/tawcroot/LICENSE.MIT` 补回 MIT 原文，说明见 `app/android/vm-engine/README.md` 与 `app/android/vm-engine/THIRD_PARTY_NOTICES.md`。
+
 ## 二、素材
 
 ### Phosphor Icons（MIT）

@@ -376,4 +376,8 @@ External pull requests are currently closed; bug reports and feature suggestions
 
 <br>
 
+## Virtual machine engine (this branch)
+
+This `vm` branch carries an experimental integration of the [Wayondroid](https://github.com/yoro1836/wayondroid) rootless container engine into DSH Go as the `app/android/vm-engine` Gradle module, exposed to Flutter over the `dsh/android_vm` channel. The engine boots Waydroid LineageOS images inside an ordinary Android app without root; it is a downstream integration, not an upstream Wayondroid release. See [app/android/vm-engine/README.md](app/android/vm-engine/README.md) for the imported revision, the local adaptations, and the licenses involved. The imported engine keeps its own package name (`com.hexadecinull.vineos`); it is not part of DSH Go or DeepSeek.
+
 <p align="center"><sub>DSH Go is an unofficial client made by the community. It is not affiliated with or endorsed by DeepSeek. DeepSeek names and marks belong to their owners.</sub></p>
